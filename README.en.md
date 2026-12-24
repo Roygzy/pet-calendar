@@ -4,16 +4,17 @@
 
 Make a year of wallpapers from photos of a pet you love. Pick a reading style, draw on the illustration or record a memory. Share all 365 images as a ZIP. The community edition ships with Pip, a procedurally illustrated puppy, and original synthesized sounds. Local photo mode needs no account or API key.
 
-## Download and install · v2.2.1
+## Download and install · v2.3.0
 
-[中文下载与安装](README.md) · [Open the calendar](https://roygzy.github.io/pet-calendar/) · [All release files](https://github.com/Roygzy/pet-calendar/releases/tag/v2.2.1) · [SHA-256 checksums](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/SHA256SUMS.txt)
+[中文下载与安装](README.md) · [Open the calendar](https://roygzy.github.io/pet-calendar/) · [All release files](https://github.com/Roygzy/pet-calendar/releases/tag/v2.3.0) · [SHA-256 checksums](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/SHA256SUMS.txt)
 
 | Device | Get the app | Install and launch |
 | --- | --- | --- |
-| **Mac** · macOS 14+ | [Universal DMG](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/PetCalendar-2.2.1-macOS-universal.dmg) | For Apple silicon and Intel. Open the disk image, drag **Pet Calendar Community** to Applications, eject the image and launch the app from Applications. |
-| **Windows 10 / 11** · x64 | [Setup EXE](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/PetCalendar-2.2.1-Windows-x64-Setup.exe) · [Portable ZIP](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/PetCalendar-2.2.1-Windows-x64.zip) | Requires Edge or Chrome. Run Setup, select a language and launch from the desktop or Start menu. For the portable build, extract the ZIP and open `PetCalendar-2027.exe`. |
+| **Mac** · macOS 14+ | [Universal DMG](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2.3.0-macOS-universal.dmg) | For Apple silicon and Intel. Open the disk image, drag **Pet Calendar Community** to Applications, eject the image and launch the app from Applications. |
+| **Windows 10 / 11** · x64 | [Setup EXE](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2.3.0-Windows-x64-Setup.exe) · [Portable ZIP](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2.3.0-Windows-x64.zip) | Requires Edge or Chrome. Run Setup, select a language and launch from the desktop or Start menu. For the portable build, extract the ZIP and open `PetCalendar-2027.exe`. |
+| **HarmonyOS** · phones and tablets | [Browser](https://roygzy.github.io/pet-calendar/) · [Developer HAP](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2.3.0-HarmonyOS-unsigned.hap) | Open the calendar in your browser. The unsigned HAP is for development only. See below. |
 | **iPhone / iPad** | [Open in Safari](https://roygzy.github.io/pet-calendar/) | In Safari, choose **Share → Add to Home Screen**. Turn on **Open as Web App** if shown, tap **Add**, then launch from the new icon. |
-| **Android 9+** | [Signed APK](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/PetCalendar-2.2.1-Android.apk) | Keep Android System WebView current. Open the APK in Downloads. If prompted, allow installation from the browser or file manager you used only after verifying the source. You can revoke that permission after installation. |
+| **Android 9+** | [Signed APK](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2.3.0-Android.apk) | Keep Android System WebView current. Open the APK in Downloads. If prompted, allow installation from the browser or file manager you used only after verifying the source. You can revoke that permission after installation. |
 
 <a href="https://roygzy.github.io/pet-calendar/"><img src="docs/iphone-qr.png" width="138" alt="Scan to open Pet Calendar on your phone" /></a>
 
@@ -21,7 +22,22 @@ Make a year of wallpapers from photos of a pet you love. Pick a reading style, d
 
 **Trust and signing**　The Mac build is ad hoc signed and has not been notarized by Apple. The Windows build has no publisher signature, so you may see an unknown publisher warning. Download only from this project and verify the checksums above. See [Apple’s guidance](https://support.apple.com/en-us/102445) if macOS blocks the app. Keep device protections enabled. The browser app works without installing a desktop binary.
 
-**Native iOS build for developers.** The [unsigned IPA](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/PetCalendar-2.2.1-iOS-unsigned.ipa) contains the app and widget for iOS 17+ devices. It cannot be installed directly. Both targets need your own Apple signing team and provisioning profiles. The recommended path is to build the [matching Xcode sources](https://github.com/Roygzy/pet-calendar/archive/refs/tags/v2.2.1.zip) using the instructions below. Native widgets and Shortcuts are not available in the Home Screen web app.
+**Native iOS build for developers.** The [unsigned IPA](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2.3.0-iOS-unsigned.ipa) contains the app and widget for iOS 17+ devices. It cannot be installed directly. Both targets need your own Apple signing team and provisioning profiles. The recommended path is to build the [matching Xcode sources](https://github.com/Roygzy/pet-calendar/archive/refs/tags/v2.3.0.zip) using the instructions below. Native widgets and Shortcuts are not available in the Home Screen web app.
+
+## HarmonyOS and Chinese mobile platforms
+
+| Device or app | Getting started |
+| --- | --- |
+| **HarmonyOS NEXT / HarmonyOS 5 or later** | Open the [calendar](https://roygzy.github.io/pet-calendar/) in Huawei Browser and bookmark it. Use Add to Home screen if available. Check **More** for offline readiness after the first load. Use this route on devices without APK support. |
+| **APK-compatible Huawei, Xiaomi, OPPO, vivo and other phones** | Get the [signed APK](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2.3.0-Android.apk). Requires permission to install Android apps and an up-to-date WebView. Local features work without Google Play services. |
+| **WeChat browser** | Use Share → **Square card for WeChat**, then press and hold the image to save it. If downloads or recording are restricted, use the top-right menu to open the page in your system browser. |
+| **HarmonyOS developers** | [Unsigned HAP](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2.3.0-HarmonyOS-unsigned.hap) for the phone and tablet project, API 12+. Physical devices require Huawei signing and a matching profile. This package cannot be installed by tapping a link. There is no AppGallery listing. See [build and sign](#harmonyos-project). |
+
+**Lunar dates and solar terms**　Choose More → Lunar dates & festivals. Chinese enables this by default. English has its own switch. Select a festival to jump to that date or import the [English calendar](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2027-en.ics) or [Chinese calendar](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2027-zh.ics) into any app that accepts iCalendar. The 37 all-day events mark 24 solar terms and 13 festivals on their China Standard Time dates. They exclude personal entries and official workday adjustments. Cross-checked against the [Hong Kong Observatory conversion table](https://www.hko.gov.hk/en/gts/time/calendar/pdf/files/2027e.pdf).
+
+**Send a card**　The square JPEG contains only the visible pet, date, quote and credit. Share through an available system target, or save the image and attach it in WeChat or Moments. No WeChat account integration or SDK is required. The web and native editions have separate local storage.
+
+**Hosting closer to your readers**　A trusted contact can forward the verified files. Administrators can unpack the [static site ZIP](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2.3.0-Web.zip) at an HTTPS origin or subdirectory with `index.html` as the default page. It bundles the calendar assets without a third-party CDN. Keep the source panel, license and notices intact. Stay online until More shows **Ready offline**. There is no dedicated mainland China mirror.
 
 ## First steps
 
@@ -54,7 +70,7 @@ node server/app.mjs
 Open [the local calendar](http://127.0.0.1:8788/). No npm packages are needed. Paid image generation is off by default. Read the [self-hosting guide](SERVICE.md) before deploying the optional service.
 
 
-Version 2.2.1 includes 365 procedurally drawn illustrations of Pip and independent Chinese and English reading collections. Use More to change languages. The year follows the month and day on your device. On leap day it displays February 28. Choose Today to resume automatic date changes after browsing.
+Version 2.3.0 includes 365 procedurally drawn illustrations of Pip and independent Chinese and English reading collections. Use More to change languages. The year follows the month and day on your device. On leap day it displays February 28. Choose Today to resume automatic date changes after browsing.
 
 ## Personalize the daily reading
 
@@ -101,3 +117,11 @@ Use Node 24+, a POSIX shell and zip. Windows cross-compilation was tested with G
 ## Development
 
 [Developer guide](docs/DEVELOPMENT.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+
+## HarmonyOS project
+
+Run `sh tools/harmony.sh --prepare` from the repository root, then open `harmony` in DevEco Studio. After web changes run `node tools/source.mjs` and repeat preparation. Command-line builds use Node 24, JDK 17 and the [HarmonyOS command-line tools](https://developer.huawei.com/consumer/en/doc/HarmonyOS-Guides/ide-commandline-get/). Put ohpm and hvigorw on PATH, set DEVECO_SDK_HOME to the sdk directory and run `sh tools/harmony.sh`. If the SDK ships an older Node version, set CALENDAR_NODE to the absolute path of Node 24.
+
+The ArkTS phone and tablet target loads its local calendar in ArkWeb. It requests microphone access upon recording and uses the system file picker and share sheet. For devices, use a unique bundle name, your own team and a [matching debug profile](https://developer.huawei.com/consumer/cn/doc/app/agc-help-add-debugprofile-0000001914423102/). Store distribution requires release signing and review. Keep signing credentials outside the repository. CI uses a SHA-256 pinned third-party mirror of the toolchain and excludes the SDK from its artifacts. Local builds can use Huawei’s official distribution.
+
+Run `sh tools/site.sh` for the static ZIP and both .ics files. Offline caching requires HTTPS.

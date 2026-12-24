@@ -22,6 +22,7 @@ SERVICE.md
 SOURCE.md
 android/AndroidManifest.xml
 android/CalendarActivity.java
+android/CardProvider.java
 docs/DEVELOPMENT.md
 harmony/AppScope/app.json5
 harmony/AppScope/resources/base/element/color.json
@@ -62,6 +63,7 @@ server/providers.mjs
 tests/calendar.test.mjs
 tests/community.test.mjs
 tests/distribution.test.mjs
+tests/local.test.mjs
 tests/orders.test.mjs
 tests/source.test.mjs
 tools/android.sh
@@ -73,9 +75,11 @@ tools/harmony.sh
 tools/installer.sh
 tools/ios-package.sh
 tools/mac.sh
+tools/site.sh
 tools/source-files.txt
 tools/source.mjs
 tools/windows.sh
+web/almanac.js
 web/app.webmanifest
 web/chinese.js
 web/community.js
@@ -84,6 +88,7 @@ web/english.js
 web/icons.js
 web/index.html
 web/journal.js
+web/local.js
 web/locale.js
 web/media/flick.svg
 web/media/palm.svg

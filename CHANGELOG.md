@@ -1,5 +1,11 @@
 # 更新记录 · Changelog
 
+## 2.3.0 · 2026-12-24 · 鸿蒙与传统日历 · HarmonyOS and lunar calendar
+
+- 鸿蒙手机和平板工程、未签名调试用 HAP、静态站点包及双语安装说明。HarmonyOS phone and tablet target, unsigned developer HAP, static site ZIP and bilingual setup.
+- 2027 全年农历、24 节气与 13 个节日，可导出到系统日历。Offline lunar dates, 24 solar terms and 13 festivals with iCalendar export.
+- 增加可发到微信的方图，不含手记、涂写、录音。Share a square JPEG to compatible apps without notes, drawings or audio.
+
 ## 2.2.1 · 2026-12-24 · 跨平台下载 · Cross-platform downloads
 
 - 发布 Mac 通用 DMG、Windows 安装程序与便携包、签名 Android APK，另提供未签名 iOS 开发包。Universal Mac DMG, Windows Setup and portable builds, signed Android APK and an unsigned iOS developer build.

@@ -70,7 +70,7 @@ class CalendarFiles {
 
   finish(share: boolean): boolean {
     if (!this.file || !this.size || this.showing || (share && !this.name.endsWith('.jpg'))) return false;
-    fs.closeSync(this.file);
+    try { fs.closeSync(this.file); } catch (_) { this.discard(); return false; }
     this.file = undefined;
     this.showing = true;
     if (share) {
@@ -122,7 +122,7 @@ class CalendarFiles {
 @Component
 struct Index {
   private controller: webview.WebviewController = new webview.WebviewController();
-  private ability: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
+  private ability: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
   private files: CalendarFiles = new CalendarFiles(this.ability, this.controller);
 
   aboutToDisappear(): void { this.files.discard(); }

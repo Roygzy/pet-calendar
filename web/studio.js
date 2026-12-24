@@ -55,7 +55,7 @@ async function storePet(key,value){
 }
 async function usePet(profile){
  if(packing||orderBusy)return
- if(profile&&!profile.key)profile.key=crypto.randomUUID()
+ if(profile&&!profile.key)profile.key=crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
  if(profile&&profile!==savedPet){
   try{await storePet('profile',profile);savedPet=profile}catch{return toast(t('存储空间不足','Storage full'))}
  }
@@ -114,8 +114,8 @@ async function loadSelection(files){
 }
 const localServer=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&location.port!=='45237'
 // Static hosting has no price or payment API. Only use a service explicitly set by the reader.
-const projectPages=location.hostname.endsWith('.github.io')||location.pathname.split('/').filter(Boolean).some(part=>part!=='index.html')
-const siteBase=!projectPages&&(location.protocol==='https:'&&!window.Droid||localServer)?location.origin:''
+const projectPages=!!document.querySelector('meta[name="calendar-static"]')||location.hostname.endsWith('.github.io')||location.pathname.split('/').filter(Boolean).some(part=>part!=='index.html')
+const siteBase=!window.CalendarHarmony&&!projectPages&&(location.protocol==='https:'&&!window.Droid||localServer)?location.origin:''
 let serviceBase=read('endpoint','')||siteBase
 function studio(){
  $('sheetTitle').textContent=t('我的宠物','My pet')
@@ -333,7 +333,8 @@ function landscape(day,image,ink=null){
  line((pet?.name||t('小栗','Pip'))+'   /   2027',218,'600 38px system-ui',accent)
  line(two(day.mo)+' . '+two(day.day),407,'700 152px Georgia,serif',coffee)
  line(en?['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][day.dow]:'星期'+weekNames[day.dow],486,'500 44px system-ui',accent)
- c.fillStyle='#deac8c';c.fillRect(x-56,547,112,3)
+ if(showLunar)line(lunarLabel(day),546,'500 31px system-ui','#895239')
+ else{c.fillStyle='#deac8c';c.fillRect(x-56,547,112,3)}
  c.font='600 47px Georgia,serif'
  const lines=posterLines(c,day.q,712)
  const step=Math.min(61,225/lines.length)

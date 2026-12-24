@@ -147,7 +147,7 @@ final class PhoneController: UIViewController, WKNavigationDelegate, WKUIDelegat
                 try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
                 for f in request["files"] as? [[String:String]] ?? [] {
                     guard let name=f["name"],!name.contains("/"),
-                          ["jpg","md","m4a","webm","zip"].contains((name as NSString).pathExtension),
+                          ["jpg","md","m4a","webm","zip","ics"].contains((name as NSString).pathExtension),
                           let bytes=Data(base64Encoded:f["data"] ?? ""),!bytes.isEmpty else {continue}
                     let file=folder.appendingPathComponent(name)
                     try bytes.write(to:file,options:.atomic)

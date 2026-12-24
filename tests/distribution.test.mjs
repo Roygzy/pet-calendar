@@ -9,7 +9,7 @@ test('both install guides point to the same release and phone app',()=>{
  const {version}=JSON.parse(read('package.json'))
  for(const file of ['README.md','README.en.md']){
   const doc=read(file)
-  for(const suffix of ['macOS-universal.dmg','Windows-x64-Setup.exe','Windows-x64.zip','Android.apk','iOS-unsigned.ipa','SHA256SUMS.txt']){
+  for(const suffix of ['macOS-universal.dmg','Windows-x64-Setup.exe','Windows-x64.zip','Android.apk','iOS-unsigned.ipa','HarmonyOS-unsigned.hap','Web.zip','SHA256SUMS.txt']){
    const name=suffix==='SHA256SUMS.txt'?suffix:'PetCalendar-'+version+'-'+suffix
    assert.ok(doc.includes('/releases/download/v'+version+'/'+name+')'),file+' '+name)
   }

@@ -10,12 +10,12 @@ SetCompressor /SOLID lzma
 Name "${PRODUCT}"
 OutFile "${BUILD}/PetCalendar-Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\PetCalendarCommunity"
-VIProductVersion "2.2.1.0"
+VIProductVersion "2.3.0.0"
 VIAddVersionKey "ProductName" "${PRODUCT}"
 VIAddVersionKey "CompanyName" "Pet Calendar contributors"
 VIAddVersionKey "FileDescription" "${PRODUCT} · Community Setup"
 VIAddVersionKey "LegalCopyright" "© 2026 Pet Calendar contributors"
-VIAddVersionKey "FileVersion" "2.2.1"
+VIAddVersionKey "FileVersion" "2.3.0"
 !define MUI_ABORTWARNING
 !define MUI_FINISHPAGE_RUN "$INSTDIR\PetCalendar-2027.exe"
 !insertmacro MUI_PAGE_WELCOME
@@ -44,7 +44,7 @@ Section "Calendar"
   CreateShortcut "$SMPROGRAMS\${PRODUCT}.lnk" "$INSTDIR\PetCalendar-2027.exe" "" "$INSTDIR\Pip.ico"
   CreateShortcut "$DESKTOP\${PRODUCT}.lnk" "$INSTDIR\PetCalendar-2027.exe" "" "$INSTDIR\Pip.ico"
   WriteRegStr HKCU "${UNKEY}" "DisplayName" "${PRODUCT}"
-  WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "2.2.1"
+  WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "2.3.0"
   WriteRegStr HKCU "${UNKEY}" "Publisher" "Pet Calendar contributors"
   WriteRegStr HKCU "${UNKEY}" "DisplayIcon" "$INSTDIR\Pip.ico"
   WriteRegStr HKCU "${UNKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'

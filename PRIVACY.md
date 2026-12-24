@@ -14,3 +14,9 @@ Local photo mode resizes pictures and composes pages on the device. The app uses
 - Demo orders use a local process. Live checkout contacts the operator and payment processor. Rendering after consent and payment sends resized photos to the server and model provider. SQLite holds order metadata, input digests and results for about 24 hours. Expired records are purged on startup and periodically. Backups, provider retention and payment records follow their operators’ policies.
 - 清理应用数据前请先导出。删除本机记录不会删除已发送的副本。托管方须另行说明身份、联系渠道、处理目的、服务商、保存周期和删除途径。详见 [服务说明](SERVICE.md)。
 - Export before clearing local storage. Clearing the app does not recall shared copies. Each operator must document contacts, purposes, processors, retention and deletion for their own deployment. See the [service guide](SERVICE.md).
+
+## 鸿蒙、日历与分享 · HarmonyOS, calendars and sharing
+
+鸿蒙应用从包内加载日历，录音时请求麦克风权限。用户选定的接收应用可见分享的图片或文件。分享图会显示当日宠物（可能是你的照片）和名句，不带手记、录音或涂写。安卓与鸿蒙的分享功能会在私有缓存保留临时图片，后续使用时清理超过一天的临时文件。系统日历文件仅含节日和节气。没有微信登录或自动发布。
+
+The HarmonyOS app loads bundled calendar files and asks for microphone access for recording. Apps you select can read shared content. The square card includes the pet, which may be your photo, and the daily reading. It omits notes, recordings and sketches. Android and HarmonyOS use a private cache for sharing and clean up temporary files over a day old on subsequent use. Calendar files contain only festivals and solar terms. There is no WeChat login or automatic posting.

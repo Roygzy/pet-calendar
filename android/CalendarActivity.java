@@ -88,8 +88,22 @@ public class CalendarActivity extends Activity {
         }
     }
     public final class Export {
+        @JavascriptInterface public void shareCard(String data) {
+            try{
+                if(data==null||data.length()>2800000)throw new IOException();
+                Uri uri=CardProvider.publish(CalendarActivity.this,Base64.decode(data,Base64.DEFAULT));
+                Intent share=new Intent(Intent.ACTION_SEND).setType("image/jpeg");
+                share.putExtra(Intent.EXTRA_STREAM,uri);
+                share.setClipData(ClipData.newUri(getContentResolver(),"Pet Calendar",uri));
+                share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                runOnUiThread(()->{
+                    try{startActivity(Intent.createChooser(share,null));}
+                    catch(Exception e){note("请先保存图片","Please save the image first");}
+                });
+            }catch(Exception e){note("请先保存图片","Please save the image first");}
+        }
         @JavascriptInterface public void begin(String name)throws IOException{
-            if(saving||!name.matches("[^/\\\\]{1,90}\\.(zip|jpg|webm|m4a|md|txt)"))throw new IOException();
+            if(saving||!name.matches("[^/\\\\]{1,90}\\.(zip|jpg|webm|m4a|md|txt|ics)"))throw new IOException();
             if(sink!=null)sink.close();
             if(download!=null)download.delete();
             download=File.createTempFile("gift",".tmp",getCacheDir());
@@ -101,7 +115,7 @@ public class CalendarActivity extends Activity {
         }
         @JavascriptInterface public void finish()throws IOException{
             sink.close();sink=null;saving=true;
-            String type=filename.endsWith(".zip")?"application/zip":filename.endsWith(".jpg")?"image/jpeg":filename.endsWith(".m4a")?"audio/mp4":filename.endsWith(".webm")?"audio/webm":"text/plain";
+            String type=filename.endsWith(".ics")?"text/calendar":filename.endsWith(".zip")?"application/zip":filename.endsWith(".jpg")?"image/jpeg":filename.endsWith(".m4a")?"audio/mp4":filename.endsWith(".webm")?"audio/webm":"text/plain";
             runOnUiThread(()->startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(type).putExtra(Intent.EXTRA_TITLE,filename),13));
         }
     }

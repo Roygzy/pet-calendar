@@ -4,16 +4,17 @@
 
 把自己的宠物照片做成一整年的日历。挑选喜欢的诗句和格言，每天画几笔、写手记，或把 365 张壁纸打包送人。社区版默认使用小栗（Pip）和本地合成的声音。也可以直接选自己的照片，免费功能无需账号或服务密钥。
 
-## 下载与安装 · v2.2.1
+## 下载与安装 · v2.3.0
 
-[English downloads & setup](README.en.md) · [立即打开在线日历](https://roygzy.github.io/pet-calendar/) · [全部发行文件](https://github.com/Roygzy/pet-calendar/releases/tag/v2.2.1) · [SHA-256 校验值](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/SHA256SUMS.txt)
+[English downloads & setup](README.en.md) · [立即打开在线日历](https://roygzy.github.io/pet-calendar/) · [全部发行文件](https://github.com/Roygzy/pet-calendar/releases/tag/v2.3.0) · [SHA-256 校验值](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/SHA256SUMS.txt)
 
 | 设备 | 获取日历 | 安装及首次启动 |
 | --- | --- | --- |
-| **Mac** · macOS 14+ | [下载通用 DMG](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/PetCalendar-2.2.1-macOS-universal.dmg) | 支持 Apple 芯片和 Intel。打开磁盘映像，把 **Pet Calendar Community** 拖进「应用程序」，弹出映像后从「应用程序」打开。 |
-| **Windows 10 / 11** · x64 | [下载安装程序](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/PetCalendar-2.2.1-Windows-x64-Setup.exe) · [免安装 ZIP](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/PetCalendar-2.2.1-Windows-x64.zip) | 需要 Edge 或 Chrome。运行安装程序，选择语言，完成后从桌面或开始菜单启动。免安装版请先解压，再运行 `PetCalendar-2027.exe`。 |
+| **Mac** · macOS 14+ | [下载通用 DMG](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2.3.0-macOS-universal.dmg) | 支持 Apple 芯片和 Intel。打开磁盘映像，把 **Pet Calendar Community** 拖进「应用程序」，弹出映像后从「应用程序」打开。 |
+| **Windows 10 / 11** · x64 | [下载安装程序](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2.3.0-Windows-x64-Setup.exe) · [免安装 ZIP](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2.3.0-Windows-x64.zip) | 需要 Edge 或 Chrome。运行安装程序，选择语言，完成后从桌面或开始菜单启动。免安装版请先解压，再运行 `PetCalendar-2027.exe`。 |
+| **鸿蒙** · 手机和平板 | [浏览器打开](https://roygzy.github.io/pet-calendar/) · [开发者 HAP](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2.3.0-HarmonyOS-unsigned.hap) | 普通用户用系统浏览器打开。HAP 未签名，仅供开发调试。见下方鸿蒙说明。 |
 | **iPhone / iPad** | [在 Safari 中打开](https://roygzy.github.io/pet-calendar/) | 用 Safari 打开，点「分享」→「添加到主屏幕」。若显示「作为 Web App 打开」，请开启，再点「添加」。从主屏幕图标启动。 |
-| **Android 9+** | [下载已签名 APK](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/PetCalendar-2.2.1-Android.apk) | 请更新 Android System WebView，在「下载」中打开 APK 并安装。仅当你确认下载来源且系统允许时，为本次使用的浏览器或文件管理器授权安装。完成后可关闭该授权。 |
+| **Android 9+** | [下载已签名 APK](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2.3.0-Android.apk) | 请更新 Android System WebView，在「下载」中打开 APK 并安装。仅当你确认下载来源且系统允许时，为本次使用的浏览器或文件管理器授权安装。完成后可关闭该授权。 |
 
 <a href="https://roygzy.github.io/pet-calendar/"><img src="docs/iphone-qr.png" width="138" alt="扫码在手机上打开小栗日历" /></a>
 
@@ -21,7 +22,22 @@
 
 **安装提示**　Mac 版使用本地临时签名，尚未通过 Apple 公证。Windows 版尚无发布者数字签名，系统可能提示未知发布者。只从本项目下载，并核对上面的校验值。若 Mac 阻止打开，请参阅 [Apple 官方指引](https://support.apple.com/zh-cn/102445)。请保留系统防护，受管理设备可直接使用网页版。
 
-**iOS 原生版仅供开发者。** [下载未签名 IPA](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/PetCalendar-2.2.1-iOS-unsigned.ipa) 适用于 iOS 17+ 真机，包含小组件，无法点击直接安装。需用自己的 Apple 团队和描述文件为 App 与扩展签名。建议下载 [同版本 Xcode 源码](https://github.com/Roygzy/pet-calendar/archive/refs/tags/v2.2.1.zip) 并按下方说明构建。主屏幕 Web App 不包含原生小组件和快捷指令。
+**iOS 原生版仅供开发者。** [下载未签名 IPA](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2.3.0-iOS-unsigned.ipa) 适用于 iOS 17+ 真机，包含小组件，无法点击直接安装。需用自己的 Apple 团队和描述文件为 App 与扩展签名。建议下载 [同版本 Xcode 源码](https://github.com/Roygzy/pet-calendar/archive/refs/tags/v2.3.0.zip) 并按下方说明构建。主屏幕 Web App 不包含原生小组件和快捷指令。
+
+## 鸿蒙与国内手机
+
+| 使用环境 | 推荐方式 |
+| --- | --- |
+| **HarmonyOS NEXT / HarmonyOS 5 及以上** | 用华为浏览器打开[在线日历](https://roygzy.github.io/pet-calendar/)，收藏页面。首次加载后，在「更多」查看离线状态。只有浏览器提供「添加到桌面」时才可创建快捷方式。不支持 APK 的系统请使用此入口。 |
+| **支持安装 APK 的华为设备、小米、OPPO、vivo 等** | 使用[签名 APK](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2.3.0-Android.apk)。需要系统允许安装 Android 应用和较新的 WebView。免费功能不依赖 Google Play 服务。 |
+| **微信内打开** | 可浏览日历，点右上角分享图标 →「微信分享图」→ 长按保存。下载文件或录音受限时，点微信右上角「…」选择在系统浏览器打开。 |
+| **鸿蒙开发者** | [未签名 HAP](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2.3.0-HarmonyOS-unsigned.hap) 适用于 API 12+ 的手机与平板工程。真机需华为签名和匹配的 Profile，无法从网页直接安装。当前未上架华为应用市场。见[构建与签名](#鸿蒙工程)。 |
+
+**2027 农历和节气**　点击月份下的农历，或打开「更多 → 农历、节气与节日」。中文默认显示，英文可以单独开启。点节日可跳到当天，也可把[中文日历文件](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2027-zh.ics)或[英文日历文件](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2027-en.ics)导入支持 iCalendar 的应用。37 个全天事件包含 24 节气和 13 个节日，按中国标准时间对应的日期编排，不含调休安排或个人内容。数据核对自[香港天文台 2027 年对照表](https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2027.pdf)。
+
+**分享给亲友**　「微信分享图」生成 1080 × 1080 图片，只含当天宠物、日期、名句和出处。点击系统分享，选择微信等已安装且可用的应用。也可先保存图片，再到聊天窗口或朋友圈选择。没有绑定微信账号或接入微信 SDK。网页版与各个应用的数据分开保存。
+
+**访问 GitHub 较慢时**　可由可信的亲友转交已校验的安装文件。站点管理员可下载[静态站点 ZIP](https://github.com/Roygzy/pet-calendar/releases/download/v2.3.0/PetCalendar-2.3.0-Web.zip)，解压到独立 HTTPS 站点或子目录，使用默认首页 `index.html`。首次访问需要联网，之后以「离线资源已就绪」为准。包内含全部本地日历资源，无需外部 CDN。请保留源码入口、许可证和第三方声明。没有单独的中国大陆镜像。
 
 ## 第一次使用
 
@@ -54,7 +70,7 @@ node server/app.mjs
 打开 [本机日历](http://127.0.0.1:8788/)。无需下载 npm 依赖。默认以离线模式启动，收费服务关闭。服务端的支付和模型接入用于自行部署，正式运营前请阅读 [服务说明](SERVICE.md)。
 
 
-小栗日历 2.2.1 是一套可以在本机使用的双语日历。小栗版有 365 幅程序生成的小栗插画。自定义版可以使用自己的宠物照片，或连接收费服务生成 10 个不同姿态，用每日花饰、配色、日期和名句排成全年 365 页。四个平台共用 web 目录中的界面、内容和导出逻辑。
+小栗日历 2.3.0 是一套可以在本机使用的双语日历。小栗版有 365 幅程序生成的小栗插画。自定义版可以使用自己的宠物照片，或连接收费服务生成 10 个不同姿态，用每日花饰、配色、日期和名句排成全年 365 页。五个平台共用 web 目录中的界面、内容和导出逻辑。
 
 ## 选择自己的每日一句
 
@@ -104,3 +120,11 @@ sh tools/ios-package.sh
 ## 开发资料
 
 [目录结构和素材重建](docs/DEVELOPMENT.md) · [更新记录](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md)
+
+## 鸿蒙工程
+
+在项目根目录执行 `sh tools/harmony.sh --prepare`，再用 DevEco Studio 打开 `harmony` 目录。修改网页后先运行 `node tools/source.mjs`，再执行准备命令同步资源。命令行构建需 Node 24、JDK 17 和[鸿蒙命令行工具](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V13/ide-commandline-get-V13/)。确保 ohpm 和 hvigorw 在 PATH 中，设置 DEVECO_SDK_HOME 指向工具下的 sdk，运行 `sh tools/harmony.sh`。若工具内置的 Node 版本较低，将 CALENDAR_NODE 设为 Node 24 的绝对路径。
+
+手机和平板应用用 ArkTS 和 ArkWeb 加载包内资源。仅当用户选择录音时申请麦克风权限，使用系统文件保存器和分享面板。真机调试请使用自己的唯一包名、开发团队及[匹配设备的调试签名](https://developer.huawei.com/consumer/cn/doc/app/agc-help-add-debugprofile-0000001914423102/)。商店分发另需发布签名和审核。密钥与签名配置请保存在仓库外。CI 使用带固定 SHA-256 的第三方镜像工具链，产物不含 SDK。自行构建可使用华为官方工具。
+
+运行 `sh tools/site.sh` 可生成静态 ZIP 和两种语言的 .ics 文件。启用站点离线功能需要 HTTPS。
