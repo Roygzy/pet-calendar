@@ -1,0 +1,20 @@
+name: Contributor agreement
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+permissions: {}
+jobs:
+  statement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check explicit CLA v1.0 statement without executing PR code
+        shell: python
+        run: |
+          import json, os
+          with open(os.environ['GITHUB_EVENT_PATH'], encoding='utf8') as f:
+              pr = json.load(f)['pull_request']
+          claim = 'CLA v1.0 | 我有权提交并同意 CLA，包括商业再许可。I have authority and accept CLA v1.0, including commercial relicensing.'
+          if not any(line.strip() in ('- [x] '+claim, '- [X] '+claim) for line in (pr.get('body') or '').splitlines()):
+              raise SystemExit('Read CLA.md and complete the statement in the PR template. 请阅读 CLA.md 并确认贡献协议。')
+          print('Statement found. Maintainer review of authorship and authority is still required.')

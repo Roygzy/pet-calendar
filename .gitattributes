@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.icns binary
+*.png binary
+*.jpg binary
+web/art/*.js -diff
+web/media/audio.js -diff
+web/source-bundle.js -diff
