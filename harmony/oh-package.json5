@@ -1,0 +1,8 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "pet-calendar",
+  "version": "2.3.0",
+  "description": "Pet Calendar Community",
+  "license": "AGPL-3.0-only",
+  "dependencies": {}
+}

@@ -1,0 +1,41 @@
+name: HarmonyOS package
+on:
+  workflow_dispatch:
+  push:
+    branches: [harmony-build]
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check source
+        run: node tools/source.mjs --check
+      - name: Build unsigned HAP in isolated runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="$RUNNER_TEMP/command-line-tools"
+          archive="$RUNNER_TEMP/harmony.zip"
+          curl --fail --location --proto '=https' --retry 3 --max-time 420 --silent --show-error \
+            https://huggingface.co/csukuangfj/harmonyos-commandline-tools/resolve/main/commandline-tools-linux-x64-6.0.1.251.zip -o "$archive"
+          echo "e971348eabe959b41b1d07fae037b3cc53ab2c0a8306f0895357dd45f98ad421  $archive" | sha256sum -c -
+          unzip -q "$archive" -d "$RUNNER_TEMP"
+          export JAVA_HOME="$JAVA_HOME_17_X64" DEVECO_SDK_HOME="$tools/sdk"
+          export PATH="$tools/bin:$tools/tool/node/bin:$tools/sdk/default/openharmony/toolchains:$JAVA_HOME/bin:$PATH"
+          sh tools/harmony.sh
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: HarmonyOS-unsigned
+          path: build/PetCalendar-HarmonyOS-unsigned.hap
+          if-no-files-found: error
+          retention-days: 7

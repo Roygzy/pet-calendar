@@ -59,3 +59,18 @@ coverage/
 *.token
 **/.env.*
 !server/.env.example
+# DevEco Studio and local release identities
+.hvigor/
+.ohpm/
+oh_modules/
+local.properties
+oh-package-lock.json5
+*.p7b
+*.csr
+*.hap
+*.hsp
+*.har
+*.app
+harmony/signature/
+harmony/entry/src/main/resources/rawfile/
+harmony/AppScope/resources/base/media/icon.png

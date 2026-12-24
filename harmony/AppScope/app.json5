@@ -1,0 +1,10 @@
+{
+  "app": {
+    "bundleName": "org.petcalendar.community",
+    "vendor": "Pet Calendar contributors",
+    "versionCode": 230,
+    "versionName": "2.3.0",
+    "icon": "$media:icon",
+    "label": "$string:app_name"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "entry",
+  "version": "2.3.0",
+  "description": "Calendar for phones and tablets",
+  "license": "AGPL-3.0-only",
+  "dependencies": {}
+}

@@ -1,0 +1,12 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "Pet Calendar"
+    },
+    {
+      "name": "microphone_reason",
+      "value": "Record a voice note on this device when you tap Record."
+    }
+  ]
+}
