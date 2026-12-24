@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffaf1"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pet Calendar"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="media/icon180.png"><link rel="icon" href="media/icon192.png"><link rel="manifest" href="app.webmanifest">
+<title>小栗日历 2027</title><link rel="stylesheet" href="phone.css">
+</head><body>
+<main id="app">
+<header><b><span id="brand">小栗日历</span></b><div class="row"><button class="petLink" data-go="pet"><i data-i="paw"></i>我的宠物</button>
+<button data-go="audio" aria-label="音乐与音效"><i data-i="tune"></i></button><button data-go="export" aria-label="分享壁纸和手记"><i data-i="share"></i></button>
+</div></header>
+<section id="calendar">
+<div class="row spread"><button data-go="month" id="month"><span>2027</span><i data-i="down"></i></button>
+<div class="row"><button id="today">今天</button><button id="prev" aria-label="前一天"><i data-i="prev"></i></button><button id="next" aria-label="后一天"><i data-i="next"></i></button></div></div>
+<div id="week"></div>
+</section>
+<div id="stage">
+<svg id="ornament" viewBox="0 0 400 330" aria-hidden="true">
+<path fill="var(--halo)" d="M54 198C62 113 89 41 178 35S326 35 347 143 308 295 240 302 41 317 54 198Z"/>
+<path fill="#fffdf7" d="M62 179C70 112 98 37 201 43S334 111 341 192 263 300 182 297 46 276 62 179Z"/>
+<g fill="none" stroke="#d57350" stroke-width="2.6" stroke-linecap="round"><path d="M63 92C26 83 44 60 56 76 55 55 80 63 63 92Z"/><path d="M345 251C316 236 335 222 343 234 349 219 369 231 345 251Z" transform="translate(0 13) scale(.99 1)"/></g>
+<g fill="#e5a04b"><circle cx="99" cy="269" r="4"/><circle cx="350" cy="158" r="3.5"/><circle cx="302" cy="39" r="4"/></g>
+<g fill="#d7714e"><circle cx="42" cy="223" r="3"/><circle cx="361" cy="217" r="2.5"/><circle cx="91" cy="63" r="2.7"/></g>
+</svg>
+<div id="pad">
+<canvas id="dog" width="960" height="960" aria-label="小栗"></canvas>
+<canvas id="ink" width="960" height="960" aria-label="轻点小栗，滑动抚摸，长按抓挠"></canvas>
+<img id="hand" hidden alt="">
+<div id="bubbles"></div><div id="reply" hidden aria-live="polite"></div>
+</div>
+<button id="edge" aria-label="展开互动和音量面板"><i data-i="tune"></i></button>
+<div id="loading">小栗正在赶来…</div>
+</div>
+<section id="readingBlock"><button data-go="source" id="saying" aria-live="polite"><strong id="quote"></strong><span><i data-i="book"></i><span id="source"></span></span></button>
+<div id="readingActions"><button id="styleButton"></button><button id="replaceDay"></button></div></section>
+<div id="gesture"></div>
+<section id="tools" hidden>
+<div class="row spread"><button id="line">线稿描摹</button><button id="undo" aria-label="撤销"><i data-i="undo"></i></button><button id="redo" aria-label="重做"><i data-i="redo"></i></button><button id="clear">一键擦除</button></div>
+<div id="palette"></div>
+<div class="row spread"><button data-brush="pen">画笔</button><button data-brush="wash">涂色</button><button data-brush="erase">橡皮</button><input id="size" type="range" aria-label="笔触粗细" min="3" max="115"></div>
+</section>
+<nav>
+<button id="home" class="on"><i data-i="calendar"></i>日历</button>
+<button id="draw"><i data-i="pen"></i><span>涂写</span></button>
+<button data-go="note"><i data-i="book"></i>手记</button>
+<button data-go="community" id="sourceNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg><span id="sourceTitle">源码</span></button>
+<button data-go="more"><i data-i="grid"></i>更多</button>
+</nav>
+</main>
+<dialog id="sheet"><div class="sheethead"><h2 id="sheetTitle"></h2><button id="done">完成</button></div><section id="inside"></section></dialog>
+<div role="status" id="toast" hidden></div>
+<script src="days.js"></script><script src="icons.js"></script><script src="chinese.js"></script><script src="english.js"></script><script src="locale.js"></script><script src="phone.js"></script><script src="studio.js"></script><script src="reading-core.js"></script><script src="reading.js"></script><script src="source-bundle.js"></script><script src="community.js"></script><script src="journal.js"></script><script src="art/poses.js" defer></script><script src="media/audio.js" defer></script>
+</body></html>
