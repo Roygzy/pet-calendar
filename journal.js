@@ -17,7 +17,7 @@ function grid(m){
  dayMonth=m
  $('pocket').innerHTML=Array.from({length:12},(_,i)=>'<button data-month="'+(i+1)+'" class="'+(i+1===m?'on':'')+'">'+(en?months[i].slice(0,3):i+1+(en?'':'月'))+'</button>').join('')
  const list=days.filter(d=>d.mo===m)
- $('grid').innerHTML=Array.from(weekNames,x=>'<small>'+x+'</small>').join('')+'<span></span>'.repeat(list[0].dow)+list.map(d=>'<button data-day="'+(d.seq-1)+'" class="'+(d===day?'on ':'')+(hasEntry(d)?'mark':'')+'">'+d.day+'</button>').join('')
+ $('grid').innerHTML=Array.from(weekNames,x=>'<small>'+x+'</small>').join('')+'<span></span>'.repeat(list[0].dow)+list.map(monthCell).join('')
 }
 function hasEntry(d){const p=read(entryKey(d.date),{});return p.text?.trim()||p.voice?.length||p.line||p.ink?.length&&p.ink.at(-1).tool!=='clear'}
 function search(filter,history=false){
@@ -50,6 +50,8 @@ function panel(key){
  sheet.scrollTop=0
  if(key==='month'){
   inside.innerHTML=(en?'<div id="pocket"></div><div id="grid"></div><p class="detail">Dots mark days with notes or drawings.</p>':'<div id="pocket"></div><div id="grid"></div><p class="detail">有圆点的日期保存了涂写或手记。</p>')+item('find','book',(en?'Search all quotes':'查找全年名句'))
+  $('grid').classList.toggle('lunarGrid',showLunar)
+  $('pocket').before(Object.assign(document.createElement('button'),{type:'button',className:'choice',textContent:t('农历、节气与节日','Lunar dates & festivals'),onclick:()=>panel('lunar')}))
   grid(day.mo)
  }
  if(key==='find'||key==='history'){
@@ -61,6 +63,8 @@ function panel(key){
   setHands();refreshChannels()
  }
  if(key==='source')sourcePanel()
+ if(key==='lunar')lunarPanel()
+ if(key==='social')socialPanel()
  if(key==='styles')stylesPanel()
  if(key==='note'){
    inside.innerHTML='<p class="detail">'+esc(day.q)+(en?'</p><textarea id="note" placeholder="What small thing made you happy today?" aria-label="Reflection"></textarea><div class="row spread"><small id="saveState">Stored on this device</small><button id="record">':'</p><textarea id="note" placeholder="今天，哪件小事让你开心？" aria-label="今日心得"></textarea><div class="row spread"><small id="saveState">保存在本机</small><button id="record">')+icon('mic')+(en?'Record</button></div><div id="clips"></div><div class="btns">':'录音</button></div><div id="clips"></div><div class="btns">')+action('hist',(en?'All entries':'全部记录'))+action('shareNote',(en?'Share entry':'分享手记'),true)+'</div>'
@@ -69,7 +73,7 @@ function panel(key){
    $('hist').onclick=()=>panel('history');$('shareNote').onclick=()=>panel('export');listClips()
  }
  if(key==='more'){
-   inside.innerHTML=item('styles','book',t('每日一句 · 选风格','Daily reading styles'))+item('pet','paw',(en?'My pet':'我的宠物'))+languageItem()+item('month','calendar',(en?'Year calendar':'全年日历'))+item('find','book',(en?'Quotes & reflections':'名句与解读'))+item('history','clock',(en?'My entries':'我的记录'))+item('audio','tune',(en?'Gestures & sound':'互动与声音'))+item('export','share',(en?'Save & share':'保存与分享'))+item('keys','grid',(en?'Keyboard shortcuts':'自定义外接键盘'))+item('help','install',(en?'How to use':'安装与使用指南'))+item('about','paw',(en?'About & credits':'关于与素材来源'))+'<p class="detail" id="offline"></p>'
+   inside.innerHTML=item('styles','book',t('每日一句 · 选风格','Daily reading styles'))+item('pet','paw',(en?'My pet':'我的宠物'))+item('lunar','calendar',t('农历、节气与节日','Lunar dates & festivals'))+languageItem()+item('month','calendar',(en?'Year calendar':'全年日历'))+item('find','book',(en?'Quotes & reflections':'名句与解读'))+item('history','clock',(en?'My entries':'我的记录'))+item('audio','tune',(en?'Gestures & sound':'互动与声音'))+item('export','share',(en?'Save & share':'保存与分享'))+item('keys','grid',(en?'Keyboard shortcuts':'自定义外接键盘'))+item('help','install',(en?'How to use':'安装与使用指南'))+item('about','paw',(en?'About & credits':'关于与素材来源'))+'<p class="detail" id="offline"></p>'
    if(native)inside.insertAdjacentHTML('afterbegin','<button class="item" id="widgetDemo">'+icon('grid')+t('小栗小组件','Pip widget')+'</button>')
    if(native)$('widgetDemo').onclick=previewWidget
    $('offline').textContent=(new Date().getFullYear()!==2027?(en?'Previewing this month and day in 2027. ':'当前按同月同日预览 2027 年。'):'')+offlineState
@@ -232,12 +236,14 @@ function makePoster(day=windowDay(),image=$('dog'),ink=canvas,scale=3){
   lines.forEach((line,i)=>print(line,(lines.length===2?711:727)+34*i,23,'600 SIZEpx "Songti SC",serif'))
   print(day.source,789,15,'SIZEpx system-ui','#825c43')
  }
+ if(showLunar)print(lunarLabel(day),633,14,'500 SIZEpx system-ui','#8c5d41')
  if(pet)print(pet.name,204,22,'600 SIZEpx system-ui','#a04020')
  return poster
 }
 const file64=file=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=reject;r.readAsDataURL(file)})
 async function shareFiles(files,text){
  try{
+  if(window.CalendarHarmony)return harmonyFile(files[0]||new File([text],'Calendar.txt',{type:'text/plain'}))
   if(window.Droid||window.webkit?.messageHandlers?.macSave){return await deviceSave(files,text)}
   if(native){
    const payload=await Promise.all(files.map(async f=>({name:f.name,data:await file64(f)})))
@@ -252,6 +258,11 @@ async function shareFiles(files,text){
 async function exportPanel(){
  const d=day,note='# '+(pet?.name||t('小栗日历','Pip'))+' '+d.date+'\n\n'+d.q+'\n\n'+d.source+(d.url?'\n'+referenceURL(d):'')+'\n\n'+d.n+(en?'\n\n## My reflection\n\n':'\n\n## 我的心得\n\n')+data.text+'\n'
  inside.innerHTML=(en?'<p class="detail">Save a wallpaper or share your journal with a notes app.</p><div id="preview"></div><div class="btns">':'<p class="detail">分享给备忘录或存入文件。图片可在系统分享菜单中保存到相册。</p><div id="preview"></div><div class="btns">')+action('poster',(en?'Save wallpaper':'保存或分享壁纸'),true)+action('copy',(en?'Copy text':'复制文字'))+action('plain',(en?'Share text':'分享文字'))+action('markdown',(en?'Export Markdown':'导出 Markdown'))+(en?'</div><small>Share recordings individually from your journal.</small>':'</div><small>录音可在当天手记里逐条分享。</small>')
+ const square=document.createElement('button')
+ square.className='choice';square.id='square';square.disabled=blank
+ square.textContent=t('微信分享图','Square card for WeChat')
+ square.onclick=()=>panel('social')
+ $('poster').after(square)
  yearButton()
  const wide=document.createElement('button')
  wide.className='choice';wide.textContent=t('保存横屏壁纸','Save desktop wallpaper')
@@ -268,12 +279,12 @@ async function exportPanel(){
  const p=makePoster(),blob=await new Promise(r=>p.toBlob(r,'image/jpeg',.94));p.width=1;p.height=1
  if(current!=='export'||day!==d||!blob)return
  const file=new File([blob],d.date+'.jpg',{type:'image/jpeg'})
- $('preview').innerHTML=(en?'<img class="poster" alt="iPhone Wallpaper preview" src="':'<img class="poster" alt="iPhone 壁纸预览" src="')+link(file)+'">'
+ $('preview').innerHTML=(en?'<img class="poster" alt="Phone wallpaper preview" src="':'<img class="poster" alt="手机壁纸预览" src="')+link(file)+'">'
  $('poster').disabled=false;$('poster').onclick=()=>shareFiles([file])
 }
-let offlineState=native||location.protocol==='file:'||window.Droid||location.hostname==='127.0.0.1'?(en?'Art and sound are built in.':'全年的插画与声音已内置。'):(en?'Connect for the first load.':'首次使用请保持联网。')
+let offlineState=window.CalendarHarmony||native||location.protocol==='file:'||window.Droid||location.hostname==='127.0.0.1'?(en?'Art and sound are built in.':'全年的插画与声音已内置。'):(en?'Connect for the first load.':'首次使用请保持联网。')
 boot()
-if(!window.Droid&&location.port!=='45237'&&'serviceWorker' in navigator&&location.protocol.startsWith('http')){
+if(!window.CalendarHarmony&&!window.Droid&&location.port!=='45237'&&'serviceWorker' in navigator&&location.protocol.startsWith('http')){
  const status=message=>{
    const label=$('offline')
    if(label)label.textContent=label.textContent.replace(offlineState,message)

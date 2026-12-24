@@ -23,6 +23,7 @@ function tile(d){
  return monthLoads[d.mo]
 }
 function refreshWeek(){
+ updateLunar()
  $('month').firstElementChild.textContent=en?months[day.mo-1]+' 2027':(en?'2027   ':'2027 年 ')+day.mo+(en?' ':' 月')
  $('prev').disabled=index===0;$('next').disabled=index===364
  const start=index-day.dow

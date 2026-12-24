@@ -206,3 +206,23 @@ header>.row{flex-shrink:0}
 .community summary{cursor:pointer;color:var(--red);padding:8px 0}
 @media(max-width:370px){nav{padding-inline:4px}nav button{font-size:12px;padding-inline:2px}}
 
+
+/* Local calendar and share sheet */
+#dates{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+#month:has(+ #lunarToday:not([hidden])){min-height:29px}
+#lunarToday{min-height:24px;max-width:100%;text-align:left;font-size:13px;font-weight:500;color:var(--sub);padding:0 0 4px 8px}
+#lunarToday.celebrate,#grid .celebrate{color:#ad3d1f;font-weight:650}
+#grid.lunarGrid button{flex-direction:column;gap:1px;min-height:55px;padding:3px 0 8px}
+#grid .lunarSmall{display:block;color:#805f4e;font-size:11px;line-height:1.35}
+#grid button.on .lunarSmall{color:white}
+.lunarHead,.lunarSwitch{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lunarHead{background:#f5ebdb;padding:18px;border-radius:16px;color:#9a3c20}
+.lunarHead span,.liDate{color:#806350;font-size:13px;flex-shrink:0}
+.liDate{margin-left:auto}
+.lunarSwitch{min-height:55px}
+.lunarSwitch input{accent-color:var(--red);width:22px;height:22px}
+#inside .item[data-day] small{white-space:nowrap}
+#squarePreview img{width:min(100%,45dvh);display:block;margin:0 auto;border-radius:20px;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default}
+@media(max-width:360px){#month{padding-left:0;font-size:15px}#lunarToday{padding-left:0;font-size:12px}#prev,#next{min-width:31px}#calendar{padding-inline:12px}}
+@media(orientation:landscape) and (max-height:550px){#lunarToday{font-size:11px;min-height:18px}#month{min-height:25px}}
+
