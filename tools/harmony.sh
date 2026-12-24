@@ -5,11 +5,11 @@ set -eu
 cd "$(dirname "$0")/.."
 root="$PWD"
 out="${OUT:-$root/build}"
-node tools/source.mjs --check
+"${CALENDAR_NODE:-node}" tools/source.mjs --check
 mkdir -p "$out" harmony/AppScope/resources/base/media harmony/entry/src/main/resources/rawfile
 cp web/media/icon512.png harmony/AppScope/resources/base/media/icon.png
 # Use the offline asset manifest instead of copying user-generated or ignored files.
-node --input-type=module <<'NODE'
+"${CALENDAR_NODE:-node}" --input-type=module <<'NODE'
 import {readFileSync,copyFileSync,mkdirSync,writeFileSync,rmSync} from 'node:fs'
 import {dirname} from 'node:path'
 const base='harmony/entry/src/main/resources/rawfile/web/'
