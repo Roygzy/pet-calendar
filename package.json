@@ -1,6 +1,6 @@
 {
   "name": "pet-calendar-community",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "private": true,
   "description": "A local-first pet calendar with bilingual reading collections, a drawing journal and custom wallpaper exports",
   "license": "AGPL-3.0-only",

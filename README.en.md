@@ -4,6 +4,32 @@
 
 Make a year of wallpapers from photos of a pet you love. Pick a reading style, draw on the illustration or record a memory. Share all 365 images as a ZIP. The community edition ships with Pip, a procedurally illustrated puppy, and original synthesized sounds. Local photo mode needs no account or API key.
 
+## Download and install · v2.2.1
+
+[中文下载与安装](README.md) · [Open the calendar](https://roygzy.github.io/pet-calendar/) · [All release files](https://github.com/Roygzy/pet-calendar/releases/tag/v2.2.1) · [SHA-256 checksums](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/SHA256SUMS.txt)
+
+| Device | Get the app | Install and launch |
+| --- | --- | --- |
+| **Mac** · macOS 14+ | [Universal DMG](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/PetCalendar-2.2.1-macOS-universal.dmg) | For Apple silicon and Intel. Open the disk image, drag **Pet Calendar Community** to Applications, eject the image and launch the app from Applications. |
+| **Windows 10 / 11** · x64 | [Setup EXE](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/PetCalendar-2.2.1-Windows-x64-Setup.exe) · [Portable ZIP](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/PetCalendar-2.2.1-Windows-x64.zip) | Requires Edge or Chrome. Run Setup, select a language and launch from the desktop or Start menu. For the portable build, extract the ZIP and open `PetCalendar-2027.exe`. |
+| **iPhone / iPad** | [Open in Safari](https://roygzy.github.io/pet-calendar/) | In Safari, choose **Share → Add to Home Screen**. Turn on **Open as Web App** if shown, tap **Add**, then launch from the new icon. |
+| **Android 9+** | [Signed APK](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/PetCalendar-2.2.1-Android.apk) | Keep Android System WebView current. Open the APK in Downloads. If prompted, allow installation from the browser or file manager you used only after verifying the source. You can revoke that permission after installation. |
+
+<a href="https://roygzy.github.io/pet-calendar/"><img src="docs/iphone-qr.png" width="138" alt="Scan to open Pet Calendar on your phone" /></a>
+
+**Scan to open on mobile.** Use Safari on iPhone. Launch from your Home Screen while connected and wait until **More** shows **Ready offline**. [Apple’s guide](https://support.apple.com/guide/iphone/iphea86e5236/ios)
+
+**Trust and signing**　The Mac build is ad hoc signed and has not been notarized by Apple. The Windows build has no publisher signature, so you may see an unknown publisher warning. Download only from this project and verify the checksums above. See [Apple’s guidance](https://support.apple.com/en-us/102445) if macOS blocks the app. Keep device protections enabled. The browser app works without installing a desktop binary.
+
+**Native iOS build for developers.** The [unsigned IPA](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/PetCalendar-2.2.1-iOS-unsigned.ipa) contains the app and widget for iOS 17+ devices. It cannot be installed directly. Both targets need your own Apple signing team and provisioning profiles. The recommended path is to build the [matching Xcode sources](https://github.com/Roygzy/pet-calendar/archive/refs/tags/v2.2.1.zip) using the instructions below. Native widgets and Shortcuts are not available in the Home Screen web app.
+
+## First steps
+
+1. Tap, swipe or hold to interact with Pip. Use the sliders at the top for music and effects. On Mac use ⌘D for desktop or window mode and ⌘Q to quit.
+2. Pick a style under the quote or tap **New quote**. Use **Draw** to sketch and **Journal** to write or record a thought. Microphone access is only needed to record.
+3. Use **My pet** with two or three photos to personalize the year. **Share** exports one wallpaper or a full-year ZIP. The GitHub Pages edition processes photos locally by default and has no paid backend connected.
+4. Switch languages from **More**. Data stays in each app, browser or device. Export before uninstalling or clearing storage.
+
 ## Licensing and commercial terms
 
 © 2026 Pet Calendar contributors · [GNU AGPL version 3 only](LICENSE) · AGPL-3.0-only
@@ -28,7 +54,7 @@ node server/app.mjs
 Open [the local calendar](http://127.0.0.1:8788/). No npm packages are needed. Paid image generation is off by default. Read the [self-hosting guide](SERVICE.md) before deploying the optional service.
 
 
-Version 2.2.0 includes 365 procedurally drawn illustrations of Pip and independent Chinese and English reading collections. Use More to change languages. The year follows the month and day on your device. On leap day it displays February 28. Choose Today to resume automatic date changes after browsing.
+Version 2.2.1 includes 365 procedurally drawn illustrations of Pip and independent Chinese and English reading collections. Use More to change languages. The year follows the month and day on your device. On leap day it displays February 28. Choose Today to resume automatic date changes after browsing.
 
 ## Personalize the daily reading
 
@@ -49,30 +75,28 @@ Version 2.2.0 includes 365 procedurally drawn illustrations of Pip and independe
 
 The widget uses its bundled calendar in the system language by default. To sync the active readings, add the App Groups capability to the app and widget targets in Xcode, select the same registered group in both, and set the project build setting READING_APP_GROUP to that identifier. Only the dates, quotations and sources are shared with the widget. WidgetKit schedules refreshes. The app and wallpaper Shortcut also work without a group.
 
-## Platforms and builds
+## Platform notes
 
-| Platform | Usage |
-| --- | --- |
-| Windows x64 | Build, extract and launch PetCalendar-2027.exe. An installed Edge or Chrome opens a dedicated app window and profile. The launcher serves embedded files on 127.0.0.1 port 45237. Close the window to quit. |
-| Android 9+ | Build an APK using your own signing key. Use an up-to-date WebView. Grant microphone access for recording. |
-| macOS 14+ | Universal, locally signed, unnotarized build. Use Command-D for desktop or window mode and Command-Q to quit. This independent app does not migrate the old global shortcuts or data. |
-| iOS 17+ | Open ios/Fubao.xcodeproj. Set FUBAO_APP_ID and your signing team for both app and widget. The simulator package only runs on a simulator. Widgets and the wallpaper Shortcut use Pip. After the app opens, the Shortcut uses the selected readings. Custom pets are available in the app and exports. |
-| Web | Run the Node service locally, then open [the calendar](http://127.0.0.1:8788/). |
+- Windows uses a separate browser profile and a local server on 127.0.0.1 port 45237. Close the app window to exit. The launcher leaves system wallpaper unchanged and installs no background service.
+- Mac installs separately. It does not migrate global shortcuts or data from earlier editions.
+- For native iPhone builds, open `ios/Fubao.xcodeproj`, set a unique `FUBAO_APP_ID` and choose the same signing team for the app and widget. Select your iPhone and run. The widget and wallpaper Shortcut use Pip. Custom pets are available in the app and exports.
 
-Interaction takes place in the app. Exported system wallpapers are static. No wallpaper changes or system background services are installed by the Windows launcher.
+Interaction takes place in the app. Exported system wallpapers are static.
+
+## Build from source
 
 Run from the source root. No npm install is needed. Builds default to the build folder. Set OUT to override with an absolute path.
 
 ```sh
 node server/app.mjs
 node --test tests/*.test.mjs
-sh tools/windows.sh
-sh tools/mac.sh
+sh tools/installer.sh
+sh tools/dmg.sh
 sh tools/android.sh
-xcodebuild -project ios/Fubao.xcodeproj -scheme Fubao -configuration Release -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
+sh tools/ios-package.sh
 ```
 
-Use Node 24+, a POSIX shell and zip. Windows cross-compilation was tested with Go 1.27.5. Apple builds require Xcode and its command-line tools. Keep the web folder alongside ios. Signing is required on a physical iPhone. Android needs JDK 17, Android platform 35 and Build Tools 35. Supply absolute JAVA_HOME, ANDROID_JAR, BT and KEYSTORE paths. Inject KS_PASS privately. Use a single-key keystore with matching key and store passwords. Keep production keys separate.
+Use Node 24+, a POSIX shell and zip. Windows cross-compilation was tested with Go 1.27.5. The installer requires NSIS 3 with Simplified Chinese support. Apple builds require macOS, Xcode and its command-line tools. Keep the web folder alongside ios. Signing is required on a physical iPhone. Android needs JDK 17, Android platform 35 and Build Tools 35. Supply absolute JAVA_HOME, ANDROID_JAR, BT and KEYSTORE paths. Inject KS_PASS privately. Use a single-key keystore with matching key and store passwords. Keep production keys separate.
 
 ## Development
 

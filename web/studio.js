@@ -113,7 +113,9 @@ async function loadSelection(files){
  return output
 }
 const localServer=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&location.port!=='45237'
-const siteBase=location.protocol==='https:'&&!window.Droid||localServer?location.origin:''
+// Static hosting has no price or payment API. Only use a service explicitly set by the reader.
+const projectPages=location.hostname.endsWith('.github.io')||location.pathname.split('/').filter(Boolean).some(part=>part!=='index.html')
+const siteBase=!projectPages&&(location.protocol==='https:'&&!window.Droid||localServer)?location.origin:''
 let serviceBase=read('endpoint','')||siteBase
 function studio(){
  $('sheetTitle').textContent=t('我的宠物','My pet')

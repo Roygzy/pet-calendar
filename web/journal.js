@@ -274,6 +274,13 @@ async function exportPanel(){
 let offlineState=native||location.protocol==='file:'||window.Droid||location.hostname==='127.0.0.1'?(en?'Art and sound are built in.':'全年的插画与声音已内置。'):(en?'Connect for the first load.':'首次使用请保持联网。')
 boot()
 if(!window.Droid&&location.port!=='45237'&&'serviceWorker' in navigator&&location.protocol.startsWith('http')){
- navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{offlineState=(en?'Ready offline.':'离线资源已就绪。')}).catch(()=>{offlineState=(en?'Internet required here.':'当前环境需要联网使用。')})
+ const status=message=>{
+   const label=$('offline')
+   if(label)label.textContent=label.textContent.replace(offlineState,message)
+   offlineState=message
+ }
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready)
+   .then(()=>status(t('离线资源已就绪。','Ready offline.')))
+   .catch(()=>status(t('当前环境需要联网使用。','Internet required here.')))
 }
 

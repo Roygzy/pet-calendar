@@ -4,6 +4,32 @@
 
 把自己的宠物照片做成一整年的日历。挑选喜欢的诗句和格言，每天画几笔、写手记，或把 365 张壁纸打包送人。社区版默认使用小栗（Pip）和本地合成的声音。也可以直接选自己的照片，免费功能无需账号或服务密钥。
 
+## 下载与安装 · v2.2.1
+
+[English downloads & setup](README.en.md) · [立即打开在线日历](https://roygzy.github.io/pet-calendar/) · [全部发行文件](https://github.com/Roygzy/pet-calendar/releases/tag/v2.2.1) · [SHA-256 校验值](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/SHA256SUMS.txt)
+
+| 设备 | 获取日历 | 安装及首次启动 |
+| --- | --- | --- |
+| **Mac** · macOS 14+ | [下载通用 DMG](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/PetCalendar-2.2.1-macOS-universal.dmg) | 支持 Apple 芯片和 Intel。打开磁盘映像，把 **Pet Calendar Community** 拖进「应用程序」，弹出映像后从「应用程序」打开。 |
+| **Windows 10 / 11** · x64 | [下载安装程序](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/PetCalendar-2.2.1-Windows-x64-Setup.exe) · [免安装 ZIP](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/PetCalendar-2.2.1-Windows-x64.zip) | 需要 Edge 或 Chrome。运行安装程序，选择语言，完成后从桌面或开始菜单启动。免安装版请先解压，再运行 `PetCalendar-2027.exe`。 |
+| **iPhone / iPad** | [在 Safari 中打开](https://roygzy.github.io/pet-calendar/) | 用 Safari 打开，点「分享」→「添加到主屏幕」。若显示「作为 Web App 打开」，请开启，再点「添加」。从主屏幕图标启动。 |
+| **Android 9+** | [下载已签名 APK](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/PetCalendar-2.2.1-Android.apk) | 请更新 Android System WebView，在「下载」中打开 APK 并安装。仅当你确认下载来源且系统允许时，为本次使用的浏览器或文件管理器授权安装。完成后可关闭该授权。 |
+
+<a href="https://roygzy.github.io/pet-calendar/"><img src="docs/iphone-qr.png" width="138" alt="扫码在手机上打开小栗日历" /></a>
+
+**扫码在手机上打开。** iPhone 请用 Safari。首次从主屏幕启动时保持联网，直到「更多」底部显示「离线资源已就绪」。[Apple 安装说明](https://support.apple.com/zh-cn/guide/iphone/iphea86e5236/ios)
+
+**安装提示**　Mac 版使用本地临时签名，尚未通过 Apple 公证。Windows 版尚无发布者数字签名，系统可能提示未知发布者。只从本项目下载，并核对上面的校验值。若 Mac 阻止打开，请参阅 [Apple 官方指引](https://support.apple.com/zh-cn/102445)。请保留系统防护，受管理设备可直接使用网页版。
+
+**iOS 原生版仅供开发者。** [下载未签名 IPA](https://github.com/Roygzy/pet-calendar/releases/download/v2.2.1/PetCalendar-2.2.1-iOS-unsigned.ipa) 适用于 iOS 17+ 真机，包含小组件，无法点击直接安装。需用自己的 Apple 团队和描述文件为 App 与扩展签名。建议下载 [同版本 Xcode 源码](https://github.com/Roygzy/pet-calendar/archive/refs/tags/v2.2.1.zip) 并按下方说明构建。主屏幕 Web App 不包含原生小组件和快捷指令。
+
+## 第一次使用
+
+1. 轻点、滑动或长按小栗，体验轻弹、抚摸和抓挠。用顶部滑杆分别设置音乐和音效。Mac 按 ⌘D 切换桌面和窗口模式，按 ⌘Q 退出。
+2. 点名句下的风格或「换一句」。点「涂写」画画，点「手记」写字或录音。仅在录音时需要麦克风权限。
+3. 点「我的宠物」选择 2 至 3 张照片制作自己的日历。右上角「分享」可保存单张壁纸或生成全年 ZIP。GitHub Pages 版默认只在本机处理照片，未连接付费服务。
+4. 「更多」→ English 可切换界面。不同设备、浏览器和应用的数据独立保存。卸载或清理数据前请先导出。
+
 ## 开源与商业授权
 
 © 2026 Pet Calendar contributors · [GNU AGPL 第 3 版](LICENSE) · AGPL-3.0-only
@@ -28,7 +54,7 @@ node server/app.mjs
 打开 [本机日历](http://127.0.0.1:8788/)。无需下载 npm 依赖。默认以离线模式启动，收费服务关闭。服务端的支付和模型接入用于自行部署，正式运营前请阅读 [服务说明](SERVICE.md)。
 
 
-小栗日历 2.2.0 是一套可以在本机使用的双语日历。小栗版有 365 幅程序生成的小栗插画。自定义版可以使用自己的宠物照片，或连接收费服务生成 10 个不同姿态，用每日花饰、配色、日期和名句排成全年 365 页。四个平台共用 web 目录中的界面、内容和导出逻辑。
+小栗日历 2.2.1 是一套可以在本机使用的双语日历。小栗版有 365 幅程序生成的小栗插画。自定义版可以使用自己的宠物照片，或连接收费服务生成 10 个不同姿态，用每日花饰、配色、日期和名句排成全年 365 页。四个平台共用 web 目录中的界面、内容和导出逻辑。
 
 ## 选择自己的每日一句
 
@@ -53,21 +79,11 @@ node server/app.mjs
 
 主应用和 Widget 扩展默认各有中英文日历，按系统语言显示。要让小组件跟随应用的选句，在 Xcode 的两个目标中添加 App Groups 能力，选择同一个已注册的群组，在工程的 Build Settings 中新增 READING_APP_GROUP 并填写该群组标识。应用仅共享当前日历的日期、句子和出处。WidgetKit 安排刷新时间。未配置群组时，小组件使用内置日历，应用和壁纸快捷指令仍可使用自选内容。
 
-## 运行方式
+## 平台说明
 
-| 版本 | 当前交付与使用方式 |
-| --- | --- |
-| Windows x64 | 构建后运行 PetCalendar-2027.exe。依赖当前版 Edge 或 Chrome，独立应用窗口和浏览器配置，在本机监听 127.0.0.1 的 45237 端口。关闭窗口退出。没有写入系统壁纸或注册后台服务。 |
-| Android 9 及以上 | 测试 APK，请自行配置签名。需要现代 Android System WebView，建议使用最新版本。安装后从桌面打开。录音时按需授权麦克风。 |
-| macOS 14 及以上 | 通用二进制，含 Intel 和 Apple 芯片。使用本地签名，未公证。⌘D 在本应用的桌面和窗口布局间切换，⌘Q 退出。与旧版本独立安装，未迁移原有本地数据或全局快捷键。 |
-| iOS 17 及以上 | 打开 ios/Fubao.xcodeproj，主应用与小组件使用同一开发团队并设置自己的 FUBAO_APP_ID。选 iPhone 后运行。模拟器包只能供模拟器使用。小组件和「今日小栗壁纸」快捷指令使用内置小栗。打开应用后，快捷指令读取当前选句。自定义宠物在应用内展示和导出。 |
-| Web | Node.js 24 或更新版本，在仓库根目录运行下方命令。本机默认不调用收费服务。 |
-
-```sh
-node server/app.mjs
-```
-
-在浏览器打开 [本机日历](http://127.0.0.1:8788/)。测试模拟订单和发布前检查见 [SERVICE.md](SERVICE.md)。
+- Windows 用独立的浏览器配置打开日历，使用本机地址 127.0.0.1 和端口 45237。关闭窗口即可退出。启动器不更改系统壁纸，不安装后台服务。
+- Mac 社区版与原应用独立安装，原有数据和全局快捷键不会自动迁移。
+- iPhone 原生版请打开 `ios/Fubao.xcodeproj`，设置自己的 `FUBAO_APP_ID`，为主应用与小组件选择同一开发团队，然后选择 iPhone 运行。小组件和「今日小栗壁纸」快捷指令使用小栗，自定义爱宠可在应用内查看和导出。
 
 ## 构建
 
@@ -75,13 +91,13 @@ node server/app.mjs
 
 ```sh
 node --test tests/*.test.mjs
-sh tools/windows.sh
-sh tools/mac.sh
+sh tools/installer.sh
+sh tools/dmg.sh
 sh tools/android.sh
-xcodebuild -project ios/Fubao.xcodeproj -scheme Fubao -configuration Release -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
+sh tools/ios-package.sh
 ```
 
-- Windows 脚本使用 Go 交叉编译，在 Go 1.27.5 验证。macOS 脚本需要 Xcode 和命令行工具。
+- Windows 脚本使用 Go 交叉编译，在 Go 1.27.5 验证。Windows 安装程序另需 NSIS 3（含简体中文语言包）。Apple 平台需要 macOS、Xcode 和命令行工具。
 - Android 脚本需要 JDK 17、Android SDK 35、Build Tools 35。将 JAVA_HOME、ANDROID_JAR、BT、KEYSTORE 分别设为 JDK 目录、android.jar 文件、构建工具目录和自己的签名文件的绝对路径。通过安全环境注入 KS_PASS，密钥库仅含一把同密码的签名密钥。测试和生产签名分开管理。
 - iPhone 工程相对引用上一级 web 目录，解压时保留完整目录结构。设备未签名构建不能直接安装。苹果设备上的系统相册、文件选择器和分享表单语言由系统决定。
 

@@ -46,6 +46,7 @@ node_modules/
 !ios/Assets.xcassets/AppIcon.appiconset/icon.png
 !docs/home*.png
 !docs/styles*.png
+!docs/iphone-qr.png
 *.tgz
 *.tar*
 *.bak

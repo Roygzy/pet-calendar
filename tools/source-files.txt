@@ -44,12 +44,16 @@ server/app.mjs
 server/providers.mjs
 tests/calendar.test.mjs
 tests/community.test.mjs
+tests/distribution.test.mjs
 tests/orders.test.mjs
 tests/source.test.mjs
 tools/android.sh
 tools/art/audio.mjs
 tools/art/build.swift
 tools/art/pip.js
+tools/dmg.sh
+tools/installer.sh
+tools/ios-package.sh
 tools/mac.sh
 tools/source-files.txt
 tools/source.mjs
@@ -74,4 +78,5 @@ web/reading-core.js
 web/reading.js
 web/studio.js
 web/sw.js
+windows/installer.nsi
 windows/main.go

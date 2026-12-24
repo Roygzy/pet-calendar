@@ -1,5 +1,10 @@
 # 更新记录 · Changelog
 
+## 2.2.1 · 2026-12-24 · 跨平台下载 · Cross-platform downloads
+
+- 发布 Mac 通用 DMG、Windows 安装程序与便携包、签名 Android APK，另提供未签名 iOS 开发包。Universal Mac DMG, Windows Setup and portable builds, signed Android APK and an unsigned iOS developer build.
+- 中英文下载指引和手机安装二维码。修复项目子目录的离线缓存，让静态站点默认在本机运行。Bilingual setup instructions and QR code. The web app caches files under its own path and runs locally by default on GitHub Pages.
+
 ## 2.2.0 · 2026-12-24 · 首个公开社区版本 · First public community release
 
 - 社区版原创内容采用 AGPL-3.0-only，另附可签署的商业授权范本、贡献协议和品牌声明。第三方许可保留。Community work uses AGPL-3.0-only, with separate commercial terms, CLA and brand policy. Third-party licenses are preserved.
